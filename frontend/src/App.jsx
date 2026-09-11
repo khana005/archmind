@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import useAuthStore from './store/authStore';
 import { authAPI } from './services/api';
@@ -39,7 +39,7 @@ function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <Router>
       <Toaster
         position="top-right"
         toastOptions={{
@@ -61,7 +61,7 @@ function App() {
         <Route path="/editor/:projectId" element={<ProtectedRoute><Editor /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 
